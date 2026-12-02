@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five became hours!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="stage1">
+    <main>
+        <section class="intro">
+            <h1>Five<br>became hours.</h1>
+            <p class="subtitle">A quick little scroll before sleeping.</p>
+            <div class="stageInfo">
+                <p id="stageNumber">Stage 1 of 5</p>
+                <h2 id="stageTitle">The promise</h2>
+                <p id="stageText">It's 10 PM. You tell yourself you will only spend five minutes on your phone.</p>
+            </div>
+        </section>
+
+        <section class="phone" aria-label="Fictional phone">
+            <header id="clock">10:00 PM</header>
+
+            <div id="lockScreen" class="screen">
+                <h2>10:00</h2>
+                <p>Time for bed</p>
+                <button id="openFeed">Adico. You have new posts</button>
+                <p>Tap to open</p>
+            </div>
+
+            <div id="feedScreen" class="screen" hidden>
+                <div class="feedHeader">
+                    <h2>Adico.</h2>
+                    <span>Alerts: <span id="notificationCount">0</span></span>
+                </div>
+                <p id="timeSpent">Time spent: 0 min</p>
+                <p id="toast" hidden aria-live="polite"></p>
+                <div id="feed" tabindex="0" aria-label="Scroll through posts"></div>
+                <p id="scrollHint">Keep scrolling ↓</p>
+                <div id="stopArea" hidden>
+                    <p>Hold for two seconds to leave.</p>
+                    <button id="holdButton">
+                        <span id="holdFill"></span>
+                        <span id="holdLabel">Hold to disconnect</span>
+                    </button>
+                </div>
+                <div class="tools">
+                    <button id="soundButton" aria-pressed="false">Sound off</button>
+                    <button id="exitButton">Exit now</button>
+                </div>
+            </div>
+
+            <div id="endScreen" class="screen" hidden>
+                <div class="receipt">
+                    <p class="receiptStatus">Session ended</p>
+                    <h2>Your attention receipt</h2>
+                    <div class="receiptTime">
+                        <p>Time spent</p>
+                        <strong id="finalTime">0 min</strong>
+                        <p>Original plan: 5 min</p>
+                    </div>
+                    <div class="receiptDetails">
+                        <p>Posts loaded <strong id="finalPosts">0</strong></p>
+                        <p>Posts liked <strong id="finalLikes">0</strong></p>
+                        <p>Notifications <strong id="finalNotifications">0</strong></p>
+                    </div>
+                    <p id="reflection"></p>
+                    <button id="restartButton">Start again</button>
+                    <p class="receiptNote">Time is sped up for this experience.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <audio id="ping" src="notification.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

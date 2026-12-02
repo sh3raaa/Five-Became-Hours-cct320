@@ -1,0 +1,370 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    background-color: #e8e5ff;
+    color: #222034;
+    transition: background-color 0.8s, color 0.8s;
+}
+
+main {
+    min-height: 100vh;
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 76px;
+}
+
+.intro {
+    flex: 1;
+    max-width: 420px;
+    text-align: left;
+}
+
+h1 {
+    font-size: 56px;
+    line-height: 1.05;
+    margin: 0 0 14px;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+p {
+    margin: 10px 0;
+}
+
+.subtitle {
+    margin: 0;
+}
+
+.stageInfo {
+    margin-top: 40px;
+    min-height: 148px;
+}
+
+#stageNumber {
+    margin: 0 0 8px;
+    font-weight: bold;
+    opacity: 0.72;
+}
+
+#stageText {
+    margin: 8px 0 0;
+    max-width: 350px;
+    line-height: 1.5;
+}
+
+.phone {
+    width: 340px;
+    max-width: 100%;
+    height: 620px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border: 5px solid #25252a;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #fff;
+    color: #24232b;
+    box-shadow: 0 24px 65px #25223a35;
+    transition: box-shadow 0.8s;
+}
+
+header {
+    background-color: #25252a;
+    color: white;
+    text-align: center;
+    padding: 8px;
+}
+
+.screen {
+    flex: 1;
+    min-height: 0;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.5s;
+}
+
+#lockScreen {
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at 50% 40%, #8174c5, #46406f 55%, #222238);
+    color: white;
+}
+
+#lockScreen h2 {
+    font-size: 48px;
+}
+
+button {
+    font: inherit;
+    padding: 10px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #51446e;
+    color: white;
+    cursor: pointer;
+}
+
+#openFeed {
+    margin-top: 24px;
+    background-color: #f3efff;
+    color: #252238;
+}
+
+.feedHeader, .tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#feedScreen {
+    transition: background-color 0.8s, color 0.8s;
+}
+
+#feed {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.post {
+    border: 1px solid #a39da8;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 12px;
+    animation: fadeIn 0.5s;
+}
+
+.postArt {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    color: #24232b;
+    font-size: 20px;
+    transition: filter 0.8s;
+}
+
+.likeButton, .tools button {
+    background: transparent;
+    color: inherit;
+    padding: 6px;
+}
+
+.liked {
+    color: #b52c56;
+    font-weight: bold;
+}
+
+#toast {
+    background-color: #f2d0da;
+    color: #30212a;
+    padding: 6px;
+    margin-top: 0;
+    animation: slideIn 0.3s;
+}
+
+#scrollHint {
+    text-align: center;
+}
+
+#stopArea p {
+    margin: 0 0 6px;
+}
+
+#holdButton {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+}
+
+#holdFill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background-color: #a64c57;
+    transition: width 0.1s;
+}
+
+#holdLabel {
+    position: relative;
+}
+
+body.stage2 {
+    background-color: #f3e5f2;
+    color: #372139;
+}
+
+body.stage3 {
+    background-color: #50425e;
+    color: #fff4f8;
+}
+
+.stage3 #feedScreen {
+    background-color: #302a3c;
+    color: white;
+}
+
+.stage3 .postArt {
+    filter: saturate(0.65);
+}
+
+body.stage4 {
+    background-color: #1c1927;
+    color: #f8e8e9;
+}
+
+.stage4 .phone {
+    box-shadow: 0 0 60px #e26d8140;
+}
+
+.stage4 #feedScreen {
+    background-color: #171722;
+    color: white;
+}
+
+.stage4 .postArt {
+    filter: grayscale(1) brightness(0.85);
+}
+
+.stage3 .liked, .stage4 .liked {
+    color: #ffb7cb;
+}
+
+body.stage5 {
+    background-color: #dce9dc;
+    color: #263e36;
+}
+
+.stage5 .phone {
+    box-shadow: 0 24px 65px #253d3540;
+}
+
+#endScreen {
+    justify-content: safe center;
+    overflow-y: auto;
+    background-color: #253d35;
+}
+
+.receipt {
+    background-color: #f6f5e9;
+    color: #253d35;
+    padding: 20px 16px;
+    border-radius: 12px;
+}
+
+.receiptStatus {
+    margin: 0 0 8px;
+    color: #4c6957;
+}
+
+.receipt h2 {
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.receiptTime {
+    margin: 18px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #dce9dc;
+    text-align: center;
+}
+
+.receiptTime p {
+    margin: 0;
+}
+
+#finalTime {
+    display: block;
+    font-size: 44px;
+    line-height: 1.2;
+    margin: 4px 0;
+}
+
+.receiptDetails p {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+#reflection {
+    margin: 16px 0;
+    font-weight: bold;
+}
+
+#restartButton {
+    width: 100%;
+    background-color: #253d35;
+}
+
+.receiptNote {
+    margin: 12px 0 0;
+    color: #4c6957;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 860px) {
+    main {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 12px;
+    }
+
+    .intro {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .stageInfo {
+        margin-top: 24px;
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
